@@ -1,0 +1,3 @@
+# Runtime dependencies for the Hugging Face Space (app/app.py).
+# Gradio itself is installed by the Space from `sdk_version` in README.md.
+pandas>=2.2

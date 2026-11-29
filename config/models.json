@@ -1,0 +1,10 @@
+{
+  "_comment": "Model IDs change often. VERIFY each 'model' value in the provider's documentation before running.",
+  "models": {
+    "claude": {"provider": "anthropic", "model": "claude-sonnet-5-5"},
+    "gpt":    {"provider": "openai",    "model": "gpt-5"},
+    "gemini": {"provider": "gemini",    "model": "gemini-2.5-flash"},
+    "llama":  {"provider": "ollama",    "model": "llama3.1:8b"}
+  },
+  "generation": {"temperature": 0, "max_tokens": 1024}
+}
