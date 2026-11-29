@@ -32,7 +32,7 @@ def load_responses(path) -> dict[str, str]:
 
 def main() -> None:
     items = load_dataset()
-    files = sorted(RESP_DIR.glob("*.jsonl"))
+    files = sorted(p for p in RESP_DIR.glob("*.jsonl") if p.stat().st_size > 0)  # skip runs that never answered
     if not files:
         print("No responses found. Run src/run_benchmark.py first.")
         return
@@ -44,18 +44,21 @@ def main() -> None:
         model = path.stem
         rows, s = score_all(items, load_responses(path))
         pd.DataFrame(rows).to_csv(SCORE_DIR / f"{model}.csv", index=False)
-        summary.append({"model": model, "overall": s["accuracy"], "parse_rate": s["parse_rate"], **s["by_category"]})
+        summary.append({
+            "model": model, "overall": s["accuracy"], **s["by_category"],
+            "parse_rate": s["parse_rate"], "format_rate": s["format_rate"], "empty_rate": s["empty_rate"],
+        })
 
     df = pd.DataFrame(summary).set_index("model")
     df.to_csv(SCORE_DIR / "summary.csv")
     print(df.to_string())
 
-    cats = [c for c in df.columns if c not in ("overall", "parse_rate")]
-    ax = df[cats + ["overall"]].plot.bar(figsize=(8, 4.5), rot=0)
+    cats = [c for c in df.columns if c not in ("overall", "parse_rate", "format_rate", "empty_rate")]
+    ax = df[cats + ["overall"]].plot.bar(figsize=(9, 4.5), rot=0)
     ax.set_ylabel("Accuracy (%)")
     ax.set_ylim(0, 100)
     ax.set_title("Digital Referee - accuracy by category")
-    ax.legend(loc="upper right", fontsize=8)
+    ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1), fontsize=8)
     plt.tight_layout()
     plt.savefig(PLOT_DIR / "accuracy_by_category.png", dpi=150)
     print(f"Saved plot to {PLOT_DIR / 'accuracy_by_category.png'}")

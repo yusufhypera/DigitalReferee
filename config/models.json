@@ -1,10 +1,24 @@
 {
-  "_comment": "Model IDs change often. VERIFY each 'model' value in the provider's documentation before running.",
+  "_comment": "Groq IDs checked against api.groq.com/openai/v1/models and HF IDs against router.huggingface.co/v1/models on 2026-11-29. HF models need pre-paid credits.",
   "models": {
-    "claude": {"provider": "anthropic", "model": "claude-sonnet-5-5"},
-    "gpt":    {"provider": "openai",    "model": "gpt-5"},
-    "gemini": {"provider": "gemini",    "model": "gemini-2.5-flash"},
-    "llama":  {"provider": "ollama",    "model": "llama3.1:8b"}
+    "allam-7b":    {"provider": "groq", "model": "allam-2-7b"},
+    "qwen-27b":    {"provider": "groq", "model": "qwen/qwen3.8-27b",
+                    "generation": {"max_tokens": 4096}},
+    "gptoss-20b":  {"provider": "groq", "model": "openai/gpt-oss-20b",
+                    "generation": {"max_tokens": 4096}},
+    "gptoss-120b": {"provider": "groq", "model": "openai/gpt-oss-120b",
+                    "generation": {"max_tokens": 4096}},
+
+    "llama-8b":   {"provider": "huggingface", "model": "meta-llama/Llama-3.1-8B-Instruct"},
+    "llama-70b":   {"provider": "huggingface", "model": "meta-llama/Llama-3.3-70B-Instruct"},
+    "qwen-235b":   {"provider": "huggingface", "model": "Qwen/Qwen3-235B-A22B-Instruct-2507"},
+    "deepseek-v3": {"provider": "huggingface", "model": "deepseek-ai/DeepSeek-V3"},
+    "deepseek-r1": {"provider": "huggingface", "model": "deepseek-ai/DeepSeek-R1-0528",
+                    "generation": {"max_tokens": 8192}},
+
+    "claude":      {"provider": "anthropic", "model": "claude-sonnet-5-5"},
+    "gpt":         {"provider": "openai",    "model": "gpt-5"},
+    "gemini":      {"provider": "gemini",    "model": "gemini-2.5-flash"}
   },
   "generation": {"temperature": 0, "max_tokens": 1024}
 }

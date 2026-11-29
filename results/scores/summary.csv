@@ -1,0 +1,5 @@
+model,overall,rules,spatial,tracking,parse_rate,format_rate,empty_rate
+allam-7b,34.5,45.0,53.3,10.0,78.2,12.7,0.0
+gptoss-120b,87.3,70.0,100.0,95.0,100.0,100.0,0.0
+gptoss-20b,61.8,30.0,73.3,85.0,89.1,89.1,10.9
+qwen-27b,78.2,60.0,93.3,85.0,100.0,100.0,0.0

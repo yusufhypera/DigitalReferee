@@ -39,6 +39,20 @@ def test_perfect_and_empty_runs():
     assert s["accuracy"] == 0.0
 
 
+def test_lenient_fallback_and_format_flag():
+    items = {i["id"]: i for i in load_dataset()}
+    from scoring import score_item
+
+    r = score_item(items["A01"], "B) No offence - play continues")
+    assert r["correct"] and not r["format_ok"]
+    r = score_item(items["A01"], "Reasoning...\nANSWER: B")
+    assert r["correct"] and r["format_ok"]
+    r = score_item(items["A01"], "")
+    assert r["empty"] and not r["parsed"]
+    long_text = "I think the answer could be B) but " + "x" * 50
+    assert score_item(items["A01"], long_text)["pred"] is None
+
+
 def test_bare_answers():
     items = load_dataset()
     bare = {i["id"]: i["answer"] for i in items}

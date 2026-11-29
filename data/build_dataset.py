@@ -302,7 +302,10 @@ RULES = [
             "D": "Corner kick to the opponents",
         },
         answer="D",
-        explanation="Since 2025/26, holding the ball for more than 8 seconds is penalised with a corner kick.",  # VERIFY
+        explanation=(
+            "Since 2025/26 (IFAB AGM, 1 March 2025), a goalkeeper who controls the ball with the hands "
+            "for more than 8 seconds is penalised with a corner kick (previously: indirect free kick after 6 seconds)."
+        ),
     ),
     dict(
         id="A19", subcategory="penalty", difficulty="medium", law_ref="Law 14",
