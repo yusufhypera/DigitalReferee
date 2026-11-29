@@ -5,6 +5,7 @@ colorFrom: green
 colorTo: gray
 sdk: gradio
 sdk_version: 6.32.0
+python_version: '3.12'
 app_file: app/app.py
 pinned: false
 short_description: LLM benchmark for football refereeing decisions
