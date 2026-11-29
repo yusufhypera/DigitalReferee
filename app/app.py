@@ -21,6 +21,19 @@ from scoring import score_all  # noqa: E402
 
 ITEMS = load_dataset()
 
+# Free Hugging Face Gradio Spaces run on ZeroGPU hardware, which refuses to start
+# unless at least one @spaces.GPU function exists. This app needs no GPU, so the
+# function below is never called. Locally the `spaces` package is not installed.
+try:
+    import spaces
+
+    @spaces.GPU
+    def _zerogpu_startup_check() -> None:
+        """Satisfies the ZeroGPU startup check. Not used."""
+        return None
+except ImportError:
+    pass
+
 
 def score_upload(file) -> tuple[str, pd.DataFrame]:
     if file is None:
