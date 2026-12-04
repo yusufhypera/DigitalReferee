@@ -1,29 +1,15 @@
-"""Gradio app: browse the benchmark and score uploaded model responses.
-
-Run locally:   python app/app.py
-Upload format: a .jsonl file, one object per line:
-    {"id": "A01", "response": "... ANSWER: B"}     (full response)
-    {"id": "A01", "response": "B"}                  (bare answer)
-"""
-
 from __future__ import annotations
-
 import json
 import sys
 from pathlib import Path
-
 import gradio as gr
 import pandas as pd
-
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from dataset import format_prompt, load_dataset  # noqa: E402
 from scoring import score_all  # noqa: E402
 
 ITEMS = load_dataset()
 
-# Free Hugging Face Gradio Spaces run on ZeroGPU hardware, which refuses to start
-# unless at least one @spaces.GPU function exists. This app needs no GPU, so the
-# function below is never called. Locally the `spaces` package is not installed.
 try:
     import spaces
 

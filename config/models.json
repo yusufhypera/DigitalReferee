@@ -1,7 +1,8 @@
 {
-  "_comment": "Groq IDs checked against api.groq.com/openai/v1/models and HF IDs against router.huggingface.co/v1/models on 2026-11-29. HF models need pre-paid credits.",
+  "_comment": "Groq IDs checked against api.groq.com/openai/v1/models and HF IDs against router.huggingface.co/v1/models on 2026-11-29 (Groq re-checked 2026-12-04: no Llama chat model). HF models need pre-paid credits. llama-3b runs locally via Ollama.",
   "models": {
     "allam-7b":    {"provider": "groq", "model": "allam-2-7b"},
+    "llama-3b":    {"provider": "ollama", "model": "llama3.2:3b"},
     "qwen-27b":    {"provider": "groq", "model": "qwen/qwen3.8-27b",
                     "generation": {"max_tokens": 4096}},
     "gptoss-20b":  {"provider": "groq", "model": "openai/gpt-oss-20b",
