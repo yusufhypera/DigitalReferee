@@ -57,7 +57,6 @@ src/analyze.py               score all models -> results/scores/, results/plots/
 src/scoring.py               answer extraction and scoring
 app/app.py                   Gradio app: upload responses, get a score
 tests/                       pytest tests for the scorer
-report/                      report (full and short), build_pdf.py
 ```
 
 ## Quick start
