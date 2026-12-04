@@ -67,4 +67,4 @@ with gr.Blocks(title="Digital Referee Benchmark") as demo:
         picker.change(show_item, inputs=picker, outputs=view)
 
 if __name__ == "__main__":
-    demo.launch()
+    demo.launch(ssr_mode=False)
