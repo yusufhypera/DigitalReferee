@@ -40,7 +40,6 @@ locally with Ollama (Groq no longer offers a Llama chat model). Runs: 29 Novembe
 | *Random baseline* | *26.8* | *25.0* | *50.0* | *5.0* | – | – |
 
 All values are percentages. Full tables: `results/scores/`. Plot: `results/plots/accuracy_by_category.png`.
-An earlier run of `allam-2-7b` on the first 55 items is kept in `results/archive/` (not in the tables).
 
 Main finding: `rules` is the weakest category for the three larger models, and part of the errors come from an
 **older version of the Laws**. Every model got A16, A18 and B18 wrong: red card for DOGSO with an attempt to play

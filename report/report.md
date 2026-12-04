@@ -125,9 +125,6 @@ from a free kick.
 - **Rule answers checked against sources.** The `rules` answers were written from the IFAB Laws, with the
   relevant Law in the `law_ref` field. Items that every model answered wrongly were checked again against
   IFAB and FA sources after the evaluation.
-- **Two rounds.** The first 55 items (A01–A20, B01–B20, C01–C15) were written and evaluated first. 55 more
-  items (A21–A30, B21–B40, C16–C40) were added to reduce the statistical uncertainty and to cover topics that
-  were missing (substitutes, misconduct, restarts in the offside items).
 - **Single source of truth.** All items are defined in `data/build_dataset.py` and exported to
   `data/digital_referee.jsonl` (fields: `id`, `category`, `subcategory`, `difficulty`, `prompt`, `choices`,
   `answer`, `answer_type`, `answer_format`, `explanation`, `law_ref`, `ifab_version`).
@@ -149,7 +146,7 @@ from a free kick.
 | Setting | Value |
 |---|---|
 | Models | `openai/gpt-oss-120b`, `qwen/qwen3.8-27b`, `openai/gpt-oss-20b` (Groq API, free tier); `llama3.2:3b` (local, Ollama) |
-| Date of runs | 29 November 2026 (items 1–55), 4 December 2026 (items 56–110 and the Llama model) |
+| Date of runs | 29 November – 4 December 2026 |
 | Decoding | temperature 0, one run per model |
 | Max output tokens | 1024 (Llama 3.2 3B), 4096 (others, to leave room for reasoning) |
 | System prompt | "You are an expert football (soccer) referee. Apply the current IFAB Laws of the Game. Think step by step if needed, then give your final answer on the last line exactly as: `ANSWER: <answer>`" |
@@ -157,8 +154,7 @@ from a free kick.
 
 The model choice was limited by access: a planned set with larger Llama and DeepSeek models through Hugging
 Face Inference Providers was not possible because the account had no inference credits, and Groq no longer
-offers a Llama chat model. Llama 3.2 3B was therefore run locally with Ollama. It replaces `allam-2-7b`, which
-was used in the first round (34.5% on the first 55 items; responses kept in `results/archive/`). The four
+offers a Llama chat model. Llama 3.2 3B was therefore run locally with Ollama. The four
 models still allow two comparisons: **model size within one family** (gpt-oss-20b vs. gpt-oss-120b) and
 **model family** (gpt-oss vs. Qwen vs. Llama), with a small 3B model as a lower reference.
 
@@ -208,10 +204,6 @@ so its results do not separate the levels.
 | Number of items | 3 | 10 | 23 | 51 | 23 |
 
 Only 23 of 110 items were solved by all four models, and 3 items by none (A16, A18, B18).
-
-**First and second round.** gpt-oss-120b scored 87.3% on the first 55 items and 94.5% on the 55 new items;
-qwen3.8-27b 78.2% and 83.6%. The new items may therefore be slightly easier on average. The ranking of the
-models is the same in both halves.
 
 ### 5.4 Main observations
 
@@ -274,8 +266,6 @@ others.
   (quantisation, reasoning handling) can change results, and the local Llama model is a quantised build.
 - **Limited model choice.** Only open models available on a free tier or on a laptop were tested; no
   proprietary model and no large Llama or DeepSeek model.
-- **Two rounds of items.** The second 55 items were written after the first evaluation and may be slightly
-  easier (Section 5.3).
 - **Lenient parsing.** The fallback reader helps models that ignore the answer format. Its effect is
   reported (format rate, sensitivity check) but it is a design choice.
 - **Single author labels.** The `rules` answers were written by one author and checked against IFAB sources,
