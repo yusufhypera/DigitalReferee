@@ -1,9 +1,3 @@
-"""Minimal REST clients for OpenAI, Anthropic, Gemini and Ollama.
-
-API keys are read from environment variables (see .env.example):
-  OPENAI_API_KEY, ANTHROPIC_API_KEY, GEMINI_API_KEY, OLLAMA_HOST (optional)
-"""
-
 from __future__ import annotations
 
 import json
@@ -112,7 +106,6 @@ def _huggingface(model: str, system: str, user: str, temperature: float, max_tok
 
 
 def _groq(model: str, system: str, user: str, temperature: float, max_tokens: int) -> str:
-    """Groq (OpenAI-compatible API, free tier with rate limits)."""
     r = requests.post(
         "https://api.groq.com/openai/v1/chat/completions",
         headers={"Authorization": f"Bearer {_key('GROQ_API_KEY')}"},
@@ -139,7 +132,7 @@ PROVIDERS = {
 def ask(model_name: str, system: str, user: str, retries: int = 6) -> str:
     """Send one prompt to a model defined in config/models.json."""
     spec = CONFIG["models"][model_name]
-    gen = {**CONFIG["generation"], **spec.get("generation", {})}  # per-model overrides
+    gen = {**CONFIG["generation"], **spec.get("generation", {})}
     fn = PROVIDERS[spec["provider"]]
     for attempt in range(retries):
         try:

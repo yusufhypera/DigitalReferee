@@ -1,5 +1,3 @@
-"""Load, validate and format Digital Referee items."""
-
 from __future__ import annotations
 
 import json

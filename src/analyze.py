@@ -1,22 +1,9 @@
-"""Score all saved responses and build tables and plots for the report.
-
-Usage:  python src/analyze.py
-Reads:  results/responses/*.jsonl
-Writes: results/scores/<model>.csv        per-item results
-        results/scores/summary.csv        accuracy per model and category
-        results/plots/accuracy_by_category.png
-"""
-
 from __future__ import annotations
-
 import json
-
 import matplotlib
-
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
-
 from dataset import ROOT, load_dataset
 from scoring import score_all
 

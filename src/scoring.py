@@ -1,13 +1,4 @@
-"""Extract the final answer from a model response and score it.
-
-Scoring is fully automatic (no LLM judge):
-  choice -> letter must match
-  int    -> integer must match
-  score  -> HOME-AWAY must match (spaces, ':' and dash variants are accepted)
-"""
-
 from __future__ import annotations
-
 import re
 from collections import defaultdict
 

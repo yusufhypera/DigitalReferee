@@ -4,7 +4,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-IFAB_VERSION = "2025/26" 
+IFAB_VERSION = "2025/26"
 OUT = Path(__file__).parent / "digital_referee.jsonl"
 
 FORMAT_CHOICE = "a single letter (A, B, C or D)"
@@ -470,11 +470,6 @@ RULES = [
 ]
 
 
-# =========================================================================== #
-# Category B - match state tracking
-# =========================================================================== #
-# Every log is parsed by MatchLog below, and every answer is re-computed.
-
 LOG_B01 = """Both teams start with 11 players.
 12'   HOME  GOAL            scorer #9
 27'   AWAY  YELLOW CARD     #5
@@ -673,8 +668,6 @@ LOG_COLLAPSE = """Both teams start with 11 players. A match cannot continue if a
 
 
 class MatchLog:
-    """Parse an event log and answer questions about match state."""
-
     LINE = re.compile(r"^(\d+)(?:\+(\d+))?'\s+(HOME|AWAY)\s+(.*)$")
     SHOOTOUT = re.compile(r"^(HOME|AWAY) #\d+ (scored|missed)$")
 
@@ -747,7 +740,6 @@ class MatchLog:
         return "HOME" if h > a else "AWAY" if a > h else "LEVEL"
 
     def first_lead(self, team: str) -> int | None:
-        """Minute in which `team` is ahead for the first time (None if never)."""
         score = {"HOME": 0, "AWAY": 0}
         for e in self.events:
             t, k = e["team"], e["kind"]
@@ -816,7 +808,6 @@ TRACKING = [
      lambda m: str(m.state()["players"]["AWAY"]), "player_count", "medium"),
     ("B20", LOG_LONG, "What is the score after 60 minutes?", "2-2", "score",
      lambda m: m.state(60)["score"], "score", "medium"),
-    # --- LOG_DERBY: stoppage time before half-time, own goals, yellow then straight red
     ("B21", LOG_DERBY, "What is the score at half-time?", "1-2", "score",
      lambda m: m.state(HALF_TIME)["score"], "score", "medium"),
     ("B22", LOG_DERBY, "What is the final score?", "3-4", "score",
@@ -825,7 +816,6 @@ TRACKING = [
      lambda m: str(m.first_lead("AWAY")), "first_lead", "hard"),
     ("B24", LOG_DERBY, "How many HOME players are on the field at the end of the match?", "10", "int",
      lambda m: str(m.state()["players"]["HOME"]), "player_count", "medium"),
-    # --- LOG_SUBS: goalkeeper sent off, red card on the bench, second yellow for a substitute
     ("B25", LOG_SUBS, "How many HOME players are on the field at the end of the match?", "10", "int",
      lambda m: str(m.state()["players"]["HOME"]), "player_count", "hard"),
     ("B26", LOG_SUBS, "How many AWAY players are on the field at the end of the match?", "9", "int",
@@ -834,7 +824,6 @@ TRACKING = [
      lambda m: str(m.state(40)["players"]["AWAY"]), "player_count", "medium"),
     ("B28", LOG_SUBS, "What is the final score?", "1-2", "score",
      lambda m: m.state()["score"], "score", "easy"),
-    # --- LOG_CUP2: extra time, VAR in stoppage time, sudden-death shoot-out
     ("B29", LOG_CUP2, "What is the score at the end of extra time (do not count the shoot-out)?", "2-2", "score",
      lambda m: m.state()["score"], "score", "medium"),
     ("B30", LOG_CUP2, "What is the score at the end of normal time (90 minutes plus stoppage time)?", "1-1", "score",
@@ -845,7 +834,6 @@ TRACKING = [
      lambda m: str(m.state()["players"]["AWAY"]), "player_count", "medium"),
     ("B33", LOG_CUP2, "How many penalty kicks did HOME score in the shoot-out?", "6", "int",
      lambda m: str(m.shootout_goals("HOME")), "shootout_goals", "hard"),
-    # --- LOG_COMEBACK: one striker with goals, an own goal, a miss and a VAR decision
     ("B34", LOG_COMEBACK, "How many goals did HOME #9 score for their own team (HOME)?", "3", "int",
      lambda m: str(m.player_goals("HOME", 9)), "player_goals", "hard"),
     ("B35", LOG_COMEBACK, "Which team is leading at half-time?", "C", "choice",
@@ -854,7 +842,6 @@ TRACKING = [
      lambda m: LEADER_LETTER[m.leader(70)], "leader", "medium"),
     ("B37", LOG_COMEBACK, "How many AWAY players are on the field at the end of the match?", "11", "int",
      lambda m: str(m.state()["players"]["AWAY"]), "player_count", "hard"),
-    # --- LOG_COLLAPSE: a team falls below seven players
     ("B38", LOG_COLLAPSE, "In which minute must the referee abandon the match?", "73", "int",
      lambda m: str(m.state()["abandoned_at"]), "abandonment", "hard"),
     ("B39", LOG_COLLAPSE, "How many HOME players are on the field after 60 minutes?", "7", "int",
@@ -864,10 +851,7 @@ TRACKING = [
 ]
 
 
-# =========================================================================== #
-# Category C - spatial offside on an ASCII pitch
-# =========================================================================== #
-PITCH_COLS = 27  # column 0 = halfway line, column 26 = goal line
+PITCH_COLS = 27
 PITCH_LEGEND = (
     "Legend: the attacking team plays from left to right.\n"
     "Each column is 2 metres. Column 0 is the halfway line, column 26 is the opponents' goal line.\n"
@@ -912,7 +896,7 @@ RESTART_TEXT = {
 def offside_decision(players: list[tuple[str, int, int]], restart: str | None = None) -> str:
     """Law 11 check for the receiver A. Returns 'A' (no offence) or 'B' (offside)."""
     if restart in NO_OFFSIDE_RESTARTS:
-        return "A"  # no offside offence when receiving directly from these restarts
+        return "A"
     col = {s: c for s, _, c in players if s in "PA"}
     opponents = sorted((c for s, _, c in players if s in "DG"), reverse=True)
     second_last = opponents[1]

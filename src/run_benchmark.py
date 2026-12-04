@@ -1,18 +1,6 @@
-"""Ask every benchmark question to a model and save the raw responses.
-
-Usage:
-  python src/run_benchmark.py --model claude
-  python src/run_benchmark.py --model gpt --limit 5
-
-Output: results/responses/<model>.jsonl  (one {"id", "response"} per line)
-The run resumes: ids already in the output file are skipped.
-"""
-
 from __future__ import annotations
-
 import argparse
 import json
-
 from dataset import ROOT, SYSTEM_PROMPT, format_prompt, load_dataset
 from models import CONFIG, ask
 

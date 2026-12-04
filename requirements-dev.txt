@@ -1,8 +1,7 @@
-# Full local environment: running models, analysis, the app and tests.
 -r requirements.txt
 gradio==6.32.0
 requests>=2.31
 python-dotenv>=1.0
 matplotlib>=3.8
 pytest>=8.0
-markdown>=3.5  # report/build_pdf.py
+markdown>=3.5
